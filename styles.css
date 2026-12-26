@@ -1,17 +1,19 @@
 :root {
-  --bg: #f6f8fb;
+  --bg: #f4f8fc;
   --surface: #ffffff;
-  --surface-alt: #eef2f7;
-  --navy: #0b1f3a;
-  --navy-soft: #132d52;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-subtle: #64748b;
-  --line: #dbe3ee;
-  --teal: #0a7e8c;
-  --teal-hover: #086773;
-  --teal-soft: #e6f5f7;
-  --sky: #38bdf8;
+  --surface-alt: #eaf2fb;
+  --navy: #0f4c81;
+  --navy-soft: #1b65a6;
+  --ink: #17304d;
+  --ink-muted: #46607d;
+  --ink-subtle: #647c96;
+  --line: #d4e1f0;
+  --teal: #0e9aa7;
+  --teal-hover: #0a7f8a;
+  --teal-soft: #e0f5f7;
+  --sky: #56ccf2;
+  --gold: #f59e0b;
+  --gold-soft: #fef3c7;
   --emerald: #047857;
   --emerald-soft: #ecfdf5;
   --danger: #b91c1c;
@@ -21,8 +23,8 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06), 0 4px 12px rgba(11, 31, 58, 0.04);
-  --shadow-md: 0 12px 32px rgba(11, 31, 58, 0.1);
+  --shadow-sm: 0 2px 6px rgba(15, 76, 129, 0.06), 0 6px 18px rgba(15, 76, 129, 0.05);
+  --shadow-md: 0 14px 36px rgba(15, 76, 129, 0.13);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -80,10 +82,10 @@ body {
 
 /* Utility Bar */
 .utility-bar {
-  background: var(--navy);
-  color: #cbd5e1;
+  background: linear-gradient(90deg, #0f4c81 0%, #1565a8 55%, #0e9aa7 100%);
+  color: #eaf4ff;
   font-size: 0.78rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .utility-inner {
@@ -404,11 +406,11 @@ body {
 }
 
 .blueprint-card {
-  background: linear-gradient(160deg, #0b1f3a 0%, #0f2f52 100%);
+  background: linear-gradient(155deg, #104e85 0%, #0e7c96 100%);
   border-radius: var(--radius-lg);
   padding: 1.05rem;
-  box-shadow: 0 24px 60px rgba(11, 31, 58, 0.24), 0 0 0 1px rgba(56, 189, 248, 0.28);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 24px 56px rgba(15, 76, 129, 0.22), 0 0 0 1px rgba(86, 204, 242, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .blueprint-header {
@@ -433,7 +435,7 @@ body {
   height: auto;
   display: block;
   border-radius: var(--radius-sm);
-  background: #071528;
+  background: #0d3f6e;
 }
 
 .blueprint-footer {
@@ -487,20 +489,20 @@ body {
 }
 
 .partner-highlight {
-  color: var(--teal);
+  color: var(--navy);
   font-weight: 750;
-  padding: 0.15rem 0.6rem;
+  padding: 0.18rem 0.65rem;
   border-radius: 999px;
-  background: var(--teal-soft);
-  border: 1px solid rgba(10, 126, 140, 0.25);
+  background: var(--gold-soft);
+  border: 1px solid rgba(245, 158, 11, 0.45);
 }
 
 /* Trust & Impact Metrics Band */
 .impact-band {
-  background: linear-gradient(90deg, #0b1f3a 0%, #103254 50%, #0a5868 100%);
+  background: linear-gradient(90deg, #0f4c81 0%, #156da3 50%, #0e9aa7 100%);
   color: #fff;
   padding-block: 1.45rem;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  border-bottom: 3px solid var(--gold);
 }
 
 .impact-grid {
@@ -882,9 +884,10 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.15rem 1.35rem;
+  padding: 1.2rem 1.4rem;
   border-radius: var(--radius-md);
-  background: var(--navy);
+  background: linear-gradient(110deg, #0f4c81 0%, #0e8e9e 100%);
+  border-left: 5px solid var(--gold);
   color: #fff;
 }
 
@@ -958,8 +961,8 @@ body {
 }
 
 .section-dark {
-  background: linear-gradient(160deg, var(--navy) 0%, #0f294a 100%);
-  color: #e2e8f0;
+  background: linear-gradient(150deg, #0f4c81 0%, #13689c 55%, #0e8e9e 100%);
+  color: #eff6ff;
 }
 
 .section-dark h2 {
@@ -967,7 +970,7 @@ body {
 }
 
 .section-dark .section-desc {
-  color: #cbd5e1;
+  color: #dbeafe;
 }
 
 .section-head {
@@ -1281,8 +1284,9 @@ body {
 }
 
 .cranial-card {
-  background: rgba(7, 21, 40, 0.65);
-  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-md);
   padding: 1.25rem;
 }
@@ -1745,8 +1749,8 @@ body {
 
 /* Footer */
 .site-footer {
-  background: var(--navy);
-  color: #cbd5e1;
+  background: linear-gradient(160deg, #0f4c81 0%, #11588f 65%, #0e7c94 100%);
+  color: #e0f2fe;
   padding-block: 3rem 1.5rem;
 }
 
