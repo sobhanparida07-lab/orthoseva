@@ -192,8 +192,24 @@ h1, h2, h3, h4, .brand-text strong, .impact-item strong {
   transition: color 0.15s ease;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
   color: var(--teal);
+}
+
+.main-nav a.active {
+  position: relative;
+}
+
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gold);
 }
 
 .header-actions {
@@ -1989,6 +2005,110 @@ dialog::backdrop {
   padding: 1rem 1.35rem;
   border-top: 1px solid var(--line);
   background: var(--surface);
+}
+
+.copy-chip {
+  margin-left: 0.35rem;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.copy-chip:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.copy-chip.copied {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.copy-chip-footer {
+  margin-left: 0;
+  margin-top: 0.35rem;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+.copy-chip-footer:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 4.5rem;
+  z-index: 59;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+/* Clean Print Handout Styles */
+@media print {
+  .utility-bar,
+  .site-header,
+  .whatsapp-float,
+  .back-to-top,
+  .callback-strip,
+  .filter-bar,
+  .category-tabs,
+  .card-actions,
+  .copy-chip {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .section,
+  .section-alt,
+  .section-dark {
+    background: #fff !important;
+    color: #000 !important;
+    padding-block: 1rem !important;
+  }
+
+  .section-dark h2,
+  .section-dark .section-desc,
+  .cranial-card h3,
+  .cranial-card p,
+  .cranial-card ul {
+    color: #000 !important;
+  }
 }
 
 /* Floating WhatsApp Button */

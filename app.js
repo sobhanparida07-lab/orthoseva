@@ -874,6 +874,60 @@
     });
   }
 
+  // One-click Copy chips (phone, address, website link)
+  document.addEventListener('click', async (e) => {
+    const chip = e.target.closest('.copy-chip[data-copy]');
+    if (!chip) return;
+    const text = chip.dataset.copy;
+    const original = chip.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    chip.textContent = 'Copied!';
+    chip.classList.add('copied');
+    announce(`Copied ${text}`);
+    setTimeout(() => {
+      chip.textContent = original;
+      chip.classList.remove('copied');
+    }, 1800);
+  });
+
+  // Back to Top button visibility & smooth scroll
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.hidden = window.scrollY < 480;
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Active nav highlight on scroll
+  const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.find((entry) => entry.isIntersecting);
+      if (!visible) return;
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${visible.target.id}`);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach((sec) => obs.observe(sec));
+  }
+
   // Initial render
   renderCatalog();
   renderBrands();
