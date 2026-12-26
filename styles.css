@@ -528,6 +528,66 @@ body {
   font-weight: 500;
 }
 
+/* Quick 15-Minute Callback Strip */
+.callback-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-block: 1.35rem;
+}
+
+.callback-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.callback-copy h2 {
+  margin: 0.45rem 0 0.25rem;
+  font-size: 1.28rem;
+  color: var(--navy);
+}
+
+.callback-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.callback-form {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.callback-form input,
+.callback-form select {
+  height: 2.85rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.88rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.callback-form input:focus,
+.callback-form select:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(10, 126, 140, 0.14);
+}
+
+.btn-sm-block {
+  margin-top: 0.35rem;
+  padding: 0.52rem 0.9rem;
+  font-size: 0.82rem;
+  align-self: flex-start;
+}
+
 /* Featured Partner Showcase */
 .partner-feature-grid {
   display: grid;
@@ -1899,7 +1959,12 @@ dialog::backdrop {
   .hero-grid,
   .rfq-layout,
   .partner-feature-grid,
-  .audience-grid {
+  .audience-grid,
+  .callback-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .callback-form {
     grid-template-columns: 1fr;
   }
 

@@ -824,6 +824,24 @@
     announce(`Quote request ${refId} recorded.`);
   });
 
+  // Quick 15-Minute Callback form → opens WhatsApp to Subrat Parida
+  const callbackForm = document.getElementById('callback-form');
+  if (callbackForm) {
+    callbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!callbackForm.checkValidity()) {
+        callbackForm.reportValidity();
+        return;
+      }
+      const data = new FormData(callbackForm);
+      const phone = String(data.get('phone') || '').trim();
+      const need = String(data.get('need') || '').trim();
+      const msg = `Hello Ortho Seva (Subrat Parida), please call me back regarding:\nRequirement: ${need}\nMy Phone: ${phone}`;
+      window.open(`https://wa.me/919937037485?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      callbackForm.reset();
+    });
+  }
+
   // Send RFQ + Quote List straight to Subrat Parida on WhatsApp
   const sendWaBtn = document.getElementById('send-whatsapp-rfq');
   if (sendWaBtn) {
