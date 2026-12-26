@@ -610,6 +610,43 @@ h1, h2, h3, h4, .brand-text strong, .impact-item strong {
   align-self: flex-start;
 }
 
+/* Custom 3D Skull Injury Highlight Strip */
+.cranial-highlight-strip {
+  background: var(--teal-soft);
+  border-bottom: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+
+.cranial-highlight-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.cranial-highlight-copy {
+  max-width: 68ch;
+}
+
+.cranial-highlight-copy h2 {
+  margin: 0.45rem 0 0.3rem;
+  font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+  color: var(--navy);
+}
+
+.cranial-highlight-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.cranial-highlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 /* Featured Partner Showcase */
 .partner-feature-grid {
   display: grid;
