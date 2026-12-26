@@ -1639,6 +1639,58 @@ body {
   font-size: 0.88rem;
 }
 
+/* Government & Institutional Tenders */
+.tender-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tender-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tender-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+
+.tender-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.tender-card-cta {
+  background: linear-gradient(155deg, #f0f9ff 0%, #e6f5f7 100%);
+  border-color: rgba(10, 126, 140, 0.35);
+}
+
+.tender-card-cta p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.tender-contacts {
+  display: grid;
+  gap: 0.22rem;
+  font-size: 0.86rem;
+  color: var(--navy);
+  margin-block: 0.25rem 0.4rem;
+}
+
 /* FAQ Accordion */
 .faq-list {
   display: grid;
@@ -1960,6 +2012,7 @@ dialog::backdrop {
   .rfq-layout,
   .partner-feature-grid,
   .audience-grid,
+  .tender-grid,
   .callback-inner {
     grid-template-columns: 1fr;
   }
