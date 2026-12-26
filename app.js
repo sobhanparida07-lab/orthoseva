@@ -824,6 +824,38 @@
     announce(`Quote request ${refId} recorded.`);
   });
 
+  // Send RFQ + Quote List straight to Subrat Parida on WhatsApp
+  const sendWaBtn = document.getElementById('send-whatsapp-rfq');
+  if (sendWaBtn) {
+    sendWaBtn.addEventListener('click', () => {
+      const data = new FormData(rfqForm);
+      const name = String(data.get('name') || '').trim();
+      const org = String(data.get('org') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const orderType = String(data.get('orderType') || '').trim();
+      const targetDate = String(data.get('targetDate') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      const lines = ['Hello Ortho Seva (Subrat Parida), I would like to request a quote:'];
+      if (name) lines.push(`Name: ${name}`);
+      if (org) lines.push(`Hospital/Org: ${org}`);
+      if (phone) lines.push(`Phone: ${phone}`);
+      if (orderType) lines.push(`Inquiry Type: ${orderType}`);
+      if (targetDate) lines.push(`Target Date: ${targetDate}`);
+      if (state.cart.length > 0) {
+        lines.push('Selected Implants:');
+        state.cart.forEach((entry) => {
+          const item = CATALOG.find((i) => i.id === entry.id);
+          if (item) lines.push(`- ${entry.qty}x ${item.name} (${item.sku})`);
+        });
+      }
+      if (notes) lines.push(`Notes: ${notes}`);
+
+      const url = `https://wa.me/919937037485?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
   // Initial render
   renderCatalog();
   renderBrands();
